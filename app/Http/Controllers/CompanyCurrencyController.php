@@ -44,12 +44,13 @@ class CompanyCurrencyController extends Controller
             return $this->successResponse($currencies, 'Company currencies retrieved Successfully');
 
         } catch (\Throwable $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 
     public function storeCompanyCurrencies(StoreCompanyCurrenciesRequest $request)
     {
+        DB::beginTransaction();
         try {
             $user = auth()->user();
 
@@ -59,11 +60,13 @@ class CompanyCurrencyController extends Controller
             return $this->successResponse([], 'Company currencies saved');
 
         } catch (\Throwable $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+            DB::rollBack();
+            Throw $e;
         }
     }
     public function storeManualRate(StoreManualExchangeRateRequest $request)
     {
+        DB::beginTransaction();
         try {
             $user = auth()->user();
             $company = $user->company;
@@ -95,7 +98,8 @@ class CompanyCurrencyController extends Controller
             return $this->successResponse($rate, 'Exchange rate saved');
 
         } catch (\Throwable $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+            DB::rollBack();
+            Throw $e;
         }
     }
 

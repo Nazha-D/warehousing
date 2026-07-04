@@ -67,7 +67,7 @@ class CarTechnicianController extends Controller
             return $this->successResponse($technician, 'Created Successfully', 201);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 
@@ -97,7 +97,7 @@ class CarTechnicianController extends Controller
             return $this->successResponse($carTechnician->fresh(), 'Car technician updated successfully', 200);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse( $e->getMessage(),500);
+            Throw $e;
         }
     }
 
@@ -119,7 +119,7 @@ class CarTechnicianController extends Controller
             return $this->successResponse([],'Technician deleted successfully',200);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse( $e->getMessage(),500);
+            Throw $e;
         }
     }
 }

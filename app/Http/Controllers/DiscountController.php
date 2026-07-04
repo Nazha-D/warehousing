@@ -46,8 +46,7 @@ class DiscountController extends Controller
         } catch (\Throwable $e) {
 
             DB::rollBack();
-
-            return $this->errorResponse('Failed to create discount', 500);
+            Throw $e;
         }
     }
 
@@ -94,8 +93,7 @@ class DiscountController extends Controller
         } catch (\Throwable $e) {
 
             DB::rollBack();
-
-            return $this->errorResponse('Failed to update discount', 500);
+            Throw $e;
         }
     }
 
@@ -123,7 +121,7 @@ class DiscountController extends Controller
 
             DB::rollBack();
 
-            return $this->errorResponse('Failed to delete discount', 500);
+            Throw $e;
         }
     }
 }

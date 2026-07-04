@@ -26,8 +26,8 @@ class CompanyHeaderController extends Controller
           return $this->successResponse($headers,'got company headers successfully',200);
         }
         catch(\Exception $e){
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
-        }
+
+            Throw $e;        }
     }
 
 
@@ -75,10 +75,8 @@ class CompanyHeaderController extends Controller
         catch (\Exception $e)
         {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
-
-
 
     }
     public function update(UpdateCompanyHeaderRequest $request, $id)
@@ -113,11 +111,8 @@ class CompanyHeaderController extends Controller
         catch (\Exception $e)
         {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
-
-
-
     }
 
     public  function destroy(string $id)
@@ -137,7 +132,7 @@ class CompanyHeaderController extends Controller
         }
         catch(\Exception $e){
            DB::rollBack();
-           return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 }

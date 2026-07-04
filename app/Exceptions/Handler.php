@@ -2,11 +2,18 @@
 
 namespace App\Exceptions;
 
+
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Response;
+use App\Traits\ApiResponseTrait;
+use Illuminate\Support\Facades\Log;
+use Exception;
 use Throwable;
 
 class Handler extends ExceptionHandler
 {
+    use ApiResponseTrait;
     /**
      * A list of exception types with their corresponding custom log levels.
      *
@@ -47,21 +54,34 @@ class Handler extends ExceptionHandler
     }
     public function render($request, Throwable $exception)
     {
-        // Debugging line: Check if Laravel thinks this is an API request
-        \Log::info('Is API request? ' . ($request->is('api/*') ? 'Yes' : 'No'));
-        \Log::info('Expects JSON? ' . ($request->expectsJson() ? 'Yes' : 'No'));
+       // check for auth exceptions from /api endpoints
+        if ($exception instanceof AuthorizationException && $request->is('api/*')) {
 
-        if ($exception instanceof AuthorizationException) {
-            // Check if the request path starts with 'api/'
-            if ($request->is('api/*')) {
-                return response()->json([
-                    'message' => 'You are not authorized to perform this action.'
-                ], Response::HTTP_FORBIDDEN); // 403
-            }
+            $message= 'You are not authorized to perform this action.';
+
+                return $this->errorResponse($message,Response::HTTP_FORBIDDEN,[]);
+
+
+
+        }
+        if ($exception instanceof InsufficientStockException && $request->is('api/*')) {
+            return $this->errorResponse(
+                $exception->getMessage(),
+                Response::HTTP_UNPROCESSABLE_ENTITY,
+                []
+            );
+        }
+        // check for other types of exceptions from /api endpoints
+        if($exception instanceof Exception && $request->is('api/*'))  {
+
+            Log::error('General Exception ', [
+                'exception' => $exception,
+            ]);
+            $message = 'Something went wrong please reach out to the admin';
+            return $this->errorResponse($message, Response::HTTP_INTERNAL_SERVER_ERROR, []);
         }
 
-        // This line handles all other exceptions/requests using default behavior
-        return parent::render($request, $exception);
+             return parent::render($request, $exception);
     }
 
 }

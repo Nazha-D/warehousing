@@ -34,7 +34,7 @@ class CategoryController extends Controller
             return $this->successResponse( Category::where('company_id',$user->company_id)->get()->toTree(),$message,Response::HTTP_OK);
 
         } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 
@@ -70,7 +70,7 @@ class CategoryController extends Controller
         }
         catch(\Exception $e){
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 
@@ -98,7 +98,7 @@ class CategoryController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 
@@ -125,7 +125,7 @@ class CategoryController extends Controller
 
             return $this->successResponse(null, $message, Response::HTTP_OK);
         } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 

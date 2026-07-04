@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Exception;
 use App\Traits\ApiResponseTrait;
+use League\CommonMark\Extension\CommonMark\Node\Block\ThematicBreak;
+
 class CarBrandController extends Controller
 {
     use ApiResponseTrait;
@@ -46,7 +48,7 @@ class CarBrandController extends Controller
             return $this->successResponse($brand, 'Brand created successfully');
         } catch (Exception $e) {
             DB::rollBack();
-            return $this->errorResponse('Failed to create brand', 500, $e->getMessage());
+            Throw $e;
         }
     }
 
@@ -78,7 +80,7 @@ class CarBrandController extends Controller
             return $this->successResponse($carBrand, 'Brand updated successfully');
         } catch (Exception $e) {
             DB::rollBack();
-            return $this->errorResponse('Failed to update brand', 500, $e->getMessage());
+            Throw $e;
         }
     }
 
@@ -104,7 +106,7 @@ class CarBrandController extends Controller
             return $this->successResponse(null, 'Brand deleted successfully');
         } catch (Exception $e) {
             DB::rollBack();
-            return $this->errorResponse('Failed to delete brand', 500, $e->getMessage());
-        }
+            Throw $e;
+             }
     }
 }

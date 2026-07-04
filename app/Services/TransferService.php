@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Constants\TransferConstants;
 use App\Events\ItemStockChanged;
+use App\Exceptions\InsufficientStockException;
 use App\Models\Transfer;
 use App\Models\TransferItem;
 use App\Models\Warehouse;
@@ -13,15 +14,15 @@ use App\Models\StockMovement;
 use App\Services\PackageQuantityCalculator;
 use App\Services\StockReservationService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 //use App\Services\PackageQuantityCalculator;
 
 class TransferService
 {
-    protected  $stockReservationService=null;
-    public function __construct()
+    public function __construct(protected StockReservationService $stockReservationService)
     {
-        $this->stockReservationService=new StockReservationService();
+        $this->stockReservationService=$stockReservationService;
     }
 
     public static function getAll( $userCompanyId, $options = [])
@@ -72,6 +73,7 @@ class TransferService
                 ]);
             }
 
+
             // Prevent duplicate items
             $itemIds = collect($data['items'])->pluck('item_id');
             if ($itemIds->duplicates()->isNotEmpty()) {
@@ -103,14 +105,19 @@ class TransferService
                     $itemData['package_id'],
                     $itemData['qty_to_transfer']
                 );
-                $this->stockReservationService->assertCanMoveOut($itemData['item_id'],  $srcWarehouse->id, $actualQty, $availableQty);
+               // $this->stockReservationService->assertCanMoveOut($itemData['item_id'],  $srcWarehouse->id, $actualQty, $availableQty);
 
-                if ($actualQty > $availableQty) {
-                    throw ValidationException::withMessages([
-                        'quantity' => "Insufficient stock for item {$item->name} in source warehouse.",
-                    ]);
+//                if ($actualQty > $availableQty) {
+//                    throw ValidationException::withMessages([
+//                        'quantity' => "Insufficient stock for item {$item->name} in source warehouse.",
+//                    ]);
+//                }
+                if($actualQty>$availableQty)
+                {
+
+                    throw new InsufficientStockException($item->item_name,$actualQty,$availableQty);
+
                 }
-
                 $line = $transfer->items()->create([
                     'item_id'                    => $item->id,
                     'item_description'           => $item->description,

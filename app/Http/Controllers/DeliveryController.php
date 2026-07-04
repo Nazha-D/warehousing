@@ -12,6 +12,7 @@ use App\Services\DeliveryUIService;
 use Illuminate\Http\JsonResponse;
 use App\Traits\ApiResponseTrait;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DeliveryController extends Controller
 {
@@ -58,7 +59,7 @@ class DeliveryController extends Controller
 
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
     }
     public function getSalesOrdersForDelivery(int $clientId)
@@ -74,7 +75,7 @@ class DeliveryController extends Controller
         }
     catch (\Exception $exception)
     {
-        return $this->errorResponse($exception->getMessage(),500);
+        Throw $exception;
     }}
     public function show(Delivery $delivery,Request $request)
     {
@@ -88,7 +89,7 @@ $message='Got Data Successfully!';
 }
 catch (\Exception $exception)
 {
-    return $this->errorResponse($exception->getMessage(),500);
+    Throw $exception;
 }
 }
 
@@ -99,7 +100,9 @@ catch (\Exception $exception)
     public function store(StoreDeliveryRequest $request): JsonResponse
     {
 try{
+
     $this->authorize('create',Delivery::class);
+    DB::beginTransaction();
         $validated = $request->validated();
         $user=auth()->user();
         $delivery = $this->service->createFromSalesOrderLines(
@@ -122,7 +125,8 @@ try{
 }
 catch (\Exception $exception)
 {
-    return $this->errorResponse($exception->getMessage(),500);
+    DB::rollBack();
+    Throw $exception;
 }
 }
 
@@ -133,7 +137,8 @@ catch (\Exception $exception)
     {
         try{
             $this->authorize('update',$delivery);
-        $this->service->cancel($delivery,$request->query('reason'));
+        DB::beginTransaction();
+            $this->service->cancel($delivery,$request->query('reason'));
 
         return $this->successResponse(
            $delivery,
@@ -143,7 +148,8 @@ catch (\Exception $exception)
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            DB::rollBack();
+            Throw $exception;
         }
     }
 
@@ -154,6 +160,7 @@ catch (\Exception $exception)
     {
         try{
             $this->authorize('update',$delivery);
+    DB::beginTransaction();
         $this->service->markAsDelivered($delivery);
 
         return $this->successResponse([
@@ -162,7 +169,8 @@ catch (\Exception $exception)
             'delivery' => $delivery->load('deliveryLines'),
         ]);}
         catch (\Exception $exception){
-            return $this->errorResponse($exception->getMessage(),500);
+            DB::rollBack();
+            Throw $exception;
         }
     }
 
@@ -173,6 +181,7 @@ catch (\Exception $exception)
     {
         try{
             $this->authorize('update',$delivery);
+            DB::beginTransaction();
         $request->validate([
             'pod_file' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
         ]);
@@ -191,7 +200,8 @@ catch (\Exception $exception)
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            DB::rollBack();
+            Throw $exception;
         }
     }
 
@@ -202,7 +212,8 @@ catch (\Exception $exception)
     {
         try{
             $this->authorize('update',$delivery);
-        $this->service->failOrReject($delivery, $request->query('reason'));
+        DB::beginTransaction();
+            $this->service->failOrReject($delivery, $request->query('reason'));
 
         return $this->successResponse(
             $delivery,
@@ -212,7 +223,8 @@ catch (\Exception $exception)
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            DB::rollBack();
+            Throw $exception;
         }
     }
 }

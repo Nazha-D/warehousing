@@ -98,7 +98,7 @@ class CashingMethodController extends Controller
             return $this->successResponse($cashingMethod, $message,201);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse( $e->getMessage(),500);
+            Throw $e;
         }
     }
 
@@ -131,7 +131,7 @@ class CashingMethodController extends Controller
             return $this->successResponse($cashingMethod, $message,200);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse('Failed to update cashing method.', $e->getMessage());
+            Throw $e;
         }
     }
 
@@ -156,7 +156,7 @@ class CashingMethodController extends Controller
             return $this->successResponse(null, $message,200);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse('Failed to delete cashing method.', $e->getMessage());
+            Throw $e;
         }
     }
 }

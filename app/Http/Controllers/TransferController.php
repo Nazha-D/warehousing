@@ -117,7 +117,7 @@ class TransferController extends Controller
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
     }
 

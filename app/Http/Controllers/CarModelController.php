@@ -50,7 +50,7 @@ class CarModelController extends Controller
             return $this->successResponse($model, 'Car model created successfully');
         } catch (Exception $e) {
             DB::rollBack();
-            return $this->errorResponse('Failed to create car model', 500, $e->getMessage());
+            Throw $e;
         }
     }
 
@@ -95,7 +95,7 @@ class CarModelController extends Controller
             return $this->successResponse($carModel, 'Car model updated successfully');
         } catch (Exception $e) {
             DB::rollBack();
-            return $this->errorResponse('Failed to update car model', 500, $e->getMessage());
+           Throw $e;
         }
     }
 
@@ -120,7 +120,7 @@ class CarModelController extends Controller
             return $this->successResponse(null, 'Car model deleted successfully');
         } catch (Exception $e) {
             DB::rollBack();
-            return $this->errorResponse('Failed to delete car model', 500, $e->getMessage());
+            Throw $e;
         }
     }
 

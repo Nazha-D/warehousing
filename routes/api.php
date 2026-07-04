@@ -367,7 +367,7 @@ Route::group(['controller' =>\App\Http\Controllers\SalesOrderController::class,
     Route::post('/','store');
     Route::get('/create','create');
     Route::get('/{order}','show');
-    Route::get('/cancel/{order}','cancel');
+    Route::post('/cancel/{order}','cancel');
 });
 
 //Deliveries
@@ -377,10 +377,10 @@ Route::group(['controller' =>\App\Http\Controllers\DeliveryController::class,
     Route::get('/','index');
     Route::post('/','store');
     Route::get('/show/{delivery}','show');
-    Route::get('/deliver/{delivery}','deliver');
-    Route::get('/fail-or-reject/{delivery}','failOrReject');
+    Route::post('/deliver/{delivery}','deliver');
+    Route::post('/fail-or-reject/{delivery}','failOrReject');
     Route::post('/complete/{delivery}','complete');
-    Route::get('/cancel/{delivery}','cancel');
+    Route::post('/cancel/{delivery}','cancel');
     Route::get('/create','create');
     Route::get('/get-sales-orders/{clientId}','getSalesOrdersForDelivery');
 });
@@ -390,7 +390,7 @@ Route::group(['controller' =>\App\Http\Controllers\SalesInvoiceController::class
     'prefix'=>'sales-invoices'],function () {
     Route::get('/','index');
     Route::post('/','store');
-    Route::get('/cancel/{salesInvoice}','cancelInvoice');
+    Route::post('/cancel/{salesInvoice}','cancelInvoice');
     Route::get('/show/{id}','show');
     Route::get('/show/{id}','show');
 //    Route::get('/deliver/{delivery}','deliver');

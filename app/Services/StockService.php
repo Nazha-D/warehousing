@@ -3,12 +3,15 @@
 namespace App\Services;
 
 use App\Constants\StockMovementTypes;
+
+use App\Exceptions\InsufficientStockException;
 use App\Models\Item;
 use App\Models\StockMovement;
 use App\Models\Warehouse;
 use App\Models\WarehouseItem;
 use Illuminate\Support\Facades\DB;
 use DomainException;
+use Illuminate\Support\Facades\Log;
 
 class StockService
 {
@@ -51,6 +54,7 @@ class StockService
                     'occurred_at'  => now(),
                 ]);
             }
+
 
             return $warehouseItem;
         });
@@ -114,9 +118,8 @@ class StockService
             $currentBalance = $this->getStockBalance($fromWarehouse, $item);
 
             if ($currentBalance < $quantity) {
-                throw new DomainException('Insufficient stock in source warehouse.');
+                throw new DomainException('Insufficient stock in source warehouse.',);
             }
-
             // تأكيد وجود المنتج في مستودع الهدف
             WarehouseItem::firstOrCreate(
                 [

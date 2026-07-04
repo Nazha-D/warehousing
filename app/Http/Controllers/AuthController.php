@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use App\Traits\ApiResponseTrait;
+use Illuminate\Support\Facades\Log;
+use PhpParser\Node\Expr\Throw_;
 
 class AuthController extends Controller
 {
@@ -37,7 +39,7 @@ class AuthController extends Controller
         {
             DB::rollBack();
 
-            return $this->errorResponse($exception->getMessage(), 500, []);
+           Throw $exception;
         }
     }
 
@@ -68,9 +70,9 @@ class AuthController extends Controller
 
 
         } catch (\Exception $exception) {
-            DB::rollBack();
-            return $this->errorResponse($exception->getMessage(), 500, []);
 
+            DB::rollBack();
+            Throw $exception;
         }
     }
 
@@ -83,18 +85,28 @@ class AuthController extends Controller
 
     public function logoutCurrent(Request $request)
     {
-        $request->user()->currentAccessToken()->delete();
+        try {
+            $request->user()->currentAccessToken()->delete();
 
-        return response()->json([
-            'success'=>'true',
-            'message'=>'Logged out from current device successfully',
-            'data'=>[]],200);
-    }
+            return $this->successResponse('Logged out from current device successfully', [], 200);
+        }
+        catch (\Exception $exception)
+        {
+            DB::rollBack();
+            Throw $exception;
+        }
+        }
     public function logoutAllDevices(Request $request)
     {
-        $this->authService->logoutAll($request->user());
-        $message='Logged out from all devices successfully';
-        return $this->successResponse([], $message, 200);
-
+        try {
+            $this->authService->logoutAll($request->user());
+            $message = 'Logged out from all devices successfully';
+            return $this->successResponse([], $message, 200);
+        }
+        catch (\Exception $exception)
+        {
+            DB::rollBack();
+            Throw $exception;
+        }
     }
 }

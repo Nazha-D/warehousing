@@ -55,7 +55,7 @@ class ItemController extends Controller
            // return ItemResource::collection($items);
             return $this->successResponse( ItemResource::collection($items),$message,200);
         } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 
@@ -93,7 +93,7 @@ class ItemController extends Controller
 
             return $this->successResponse($data, 'Data needed for item creation retrieved successfully', 200);
         } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 
@@ -125,8 +125,7 @@ class ItemController extends Controller
             $message='Item retrieved successfully';
             return $this->successResponse ($item,$message,200);
         } catch (\Throwable $e) {
-            return $this->errorResponse($e->getMessage(), 500);
-        }
+            Throw $e;        }
     }
 
     /**
@@ -170,7 +169,7 @@ class ItemController extends Controller
             return$this->successResponse( (new ItemResource($item))->additional(['detailed' => 1]),$message,201);
         } catch (\Throwable $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 
@@ -194,7 +193,7 @@ class ItemController extends Controller
             return $this->successResponse( new ItemResource($item),'Item Updated successfully',200);
         } catch (\Throwable $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 
@@ -205,6 +204,7 @@ class ItemController extends Controller
     {
         try {
             $user = auth()->user();
+            DB::beginTransaction();
            $this->authorize('delete',$item);
             $item->update(['discontinued' => true]);
             $item->itemImages()->delete();
@@ -212,7 +212,8 @@ class ItemController extends Controller
 
             return $this->successResponse(null, 'Item deleted successfully');
         } catch (\Throwable $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        DB::rollBack();
+            Throw $e;
         }
     }
 

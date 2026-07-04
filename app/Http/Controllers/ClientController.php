@@ -43,7 +43,7 @@ class ClientController extends Controller
             return $this->successResponse($clients, $message, Response::HTTP_OK);
 
         } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 
@@ -72,7 +72,7 @@ class ClientController extends Controller
             $message='Client retrieved successfully';
             return $this->successResponse ($client,$message,200);
         } catch (\Throwable $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 
@@ -98,7 +98,7 @@ class ClientController extends Controller
 
             return $this->successResponse($data, $message, Response::HTTP_OK);
         } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 
@@ -155,10 +155,8 @@ class ClientController extends Controller
             );
 
         } catch (\Exception $e) {
-            return $this->errorResponse(
-                $e->getMessage(),
-                Response::HTTP_INTERNAL_SERVER_ERROR
-            );
+            DB::rollBack();
+            Throw $e;
         }
     }
 
@@ -184,7 +182,8 @@ class ClientController extends Controller
 
             return $this->successResponse($data, $message, Response::HTTP_OK);
         } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            DB::rollBack();
+            Throw $e;
         }
     }
 
@@ -233,10 +232,7 @@ class ClientController extends Controller
     } catch (\Throwable $e) {
             DB::rollBack();
 
-            return $this->errorResponse(
-                $e->getMessage(),
-                Response::HTTP_INTERNAL_SERVER_ERROR
-            );
+            Throw $e;
         }
     }
 
@@ -266,7 +262,7 @@ class ClientController extends Controller
             return $this->successResponse(null, $message, Response::HTTP_OK);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
     public function getClientTransactions($clientId)

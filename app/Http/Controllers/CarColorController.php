@@ -25,7 +25,7 @@ class CarColorController extends Controller
 
             return $this->successResponse($colors,'Got colors successfully',200);
         } catch (Exception $e) {
-            return $this->errorResponse('Failed to fetch colors', 500, $e->getMessage());
+            Throw $e;
         }
     }
 
@@ -56,7 +56,7 @@ class CarColorController extends Controller
             return $this->errorResponse($e->getMessage(), 422); // Client error
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse('Failed to create color', 500, $e->getMessage());
+            Throw $e;
         }
     }
 
@@ -66,7 +66,7 @@ class CarColorController extends Controller
         try {
             return $this->successResponse($carColor);
         } catch (Exception $e) {
-            return $this->errorResponse('Failed to fetch color', 500, $e->getMessage());
+            Throw $e;
         }
     }
 
@@ -108,7 +108,7 @@ class CarColorController extends Controller
             return $this->successResponse($carColor, 'Color updated successfully');
         } catch (Exception $e) {
             DB::rollBack();
-            return $this->errorResponse('Failed to update color', 500, $e->getMessage());
+            Throw $e;
         }
     }
 
@@ -136,7 +136,7 @@ class CarColorController extends Controller
             return $this->successResponse(null, 'Color deleted successfully');
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse('Failed to delete color', 500, $e->getMessage());
+            Throw $e;
         }
     }
 }

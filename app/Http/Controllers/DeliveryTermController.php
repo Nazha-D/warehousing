@@ -51,7 +51,7 @@ class DeliveryTermController extends Controller
             return $this->successResponse($deliveryTerm, 'Delivery term created successfully', Response::HTTP_CREATED);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 
@@ -68,7 +68,7 @@ class DeliveryTermController extends Controller
 
             return $this->successResponse($deliveryTerm, 'Delivery term fetched successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 
@@ -102,7 +102,7 @@ class DeliveryTermController extends Controller
             return $this->successResponse($deliveryTerm, 'Delivery term updated successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 
@@ -125,7 +125,7 @@ class DeliveryTermController extends Controller
             return $this->successResponse([], 'Delivery term deleted successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 }

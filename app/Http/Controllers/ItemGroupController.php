@@ -32,7 +32,7 @@ class ItemGroupController extends Controller
             return $this->successResponse( ItemGroup::where('company_id',$user->company_id)->get()->toTree(),$message,Response::HTTP_OK);
 
         } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 
@@ -68,7 +68,7 @@ class ItemGroupController extends Controller
         }
         catch(\Exception $e){
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 
@@ -97,7 +97,7 @@ class ItemGroupController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $e;
         }
     }
 
@@ -106,7 +106,7 @@ class ItemGroupController extends Controller
         try {
 
              $this->authorize('delete',$itemGroup);
-
+DB::beginTransaction();
             if (!$itemGroup) {
                 return $this->errorResponse('Item Group not found.', Response::HTTP_NOT_FOUND);
             }
@@ -124,7 +124,8 @@ class ItemGroupController extends Controller
 
             return $this->successResponse(null, $message, Response::HTTP_OK);
         } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(),500);
+            DB::rollBack();
+            Throw $e;
         }
     }
 

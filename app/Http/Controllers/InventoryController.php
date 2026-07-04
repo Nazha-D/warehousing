@@ -32,8 +32,8 @@ class InventoryController extends Controller
       200);
         }
         catch(\Exception $exception){
-            return $this->errorResponse($exception->getMessage(),500);
-        }
+
+            Throw $exception;        }
     }
     public function saveInventoryCounts(Request $request)
     {
@@ -63,8 +63,8 @@ class InventoryController extends Controller
         return $this->successResponse([], 'Inventory counts saved successfully',201);
         }
         catch(\Exception $exception){
-            return $this->errorResponse($exception->getMessage(),500);
-        }
+
+            Throw $exception;        }
         }
 
 }

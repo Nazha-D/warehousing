@@ -98,7 +98,7 @@ class CurrencyController extends Controller
 
         } catch (\Exception $exception) {
             DB::rollBack();
-            return $this->errorResponse($exception->getMessage(), 500, []);
+            Throw $exception;
         }
     }
 
@@ -145,7 +145,7 @@ class CurrencyController extends Controller
         }
         catch(\Exception $exception){
             DB::rollBack();
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
     }
     public function getRate(Request $request)
@@ -165,7 +165,7 @@ class CurrencyController extends Controller
             return $this->successResponse($rate, 'Got rate Successfully', 200);
         }
         catch(\Exception $exception){
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
     }
 }

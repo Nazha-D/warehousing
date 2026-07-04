@@ -41,7 +41,7 @@ class ComboController extends Controller
 
             return $this->successResponse(ComboResource::collection($combos),'',200);
         } catch (Exception $e) {
-            return $this->errorResponse($e->getMessage(),500);
+            Throw $e;
         }
     }
 
@@ -61,7 +61,7 @@ class ComboController extends Controller
 
             return $this->successResponse(new ComboResource($combo), $message, Response::HTTP_OK);
         } catch (Exception $e) {
-            return $this->errorResponse($e->getMessage(), $e->getCode());
+            Throw $e;
         }
     }
 
@@ -81,7 +81,7 @@ class ComboController extends Controller
 
             return $this->successResponse($data, $message, Response::HTTP_OK);
         } catch (Exception $e) {
-            return $this->errorResponse($e->getMessage(),500);
+            Throw $e;
         }
     }
 
@@ -171,9 +171,7 @@ class ComboController extends Controller
             return $this->successResponse(new ComboResource($combo), $message, Response::HTTP_CREATED);
         } catch (Exception $e) {
             DB::rollBack();
-            $status = $e instanceof ValidationException ? $e->status : Response::HTTP_INTERNAL_SERVER_ERROR;
-
-            return $this->errorResponse($e->getMessage(), $status);
+            Throw $e;
         }
     }
 
@@ -196,7 +194,7 @@ class ComboController extends Controller
 
             return $this->successResponse($data, $message, Response::HTTP_OK);
         } catch (Exception $e) {
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 
@@ -322,12 +320,7 @@ class ComboController extends Controller
 
         } catch (Exception $e) {
             DB::rollBack();
-
-            $status = $e instanceof ValidationException
-                ? $e->status
-                : Response::HTTP_INTERNAL_SERVER_ERROR;
-
-            return $this->errorResponse($e->getMessage(), $status);
+            Throw $e;
         }
     }
 
@@ -351,7 +344,9 @@ class ComboController extends Controller
 
             return $this->successResponse(null, $message, Response::HTTP_OK);
         } catch (Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            DB::rollBack();
+            Throw $e;
+
         }
     }
 }

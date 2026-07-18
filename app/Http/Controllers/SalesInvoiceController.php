@@ -34,9 +34,9 @@ class SalesInvoiceController extends Controller
             $message = 'Sales Invoices are fetched successfully';
 
             return $this->successResponse(SalesInvoiceResource::collection( $salesInvoices), $message, 200);
-        } catch (\Exception $e) {
+        } catch (\Exception $exception) {
 
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $exception;
         }
 
     }
@@ -75,8 +75,8 @@ class SalesInvoiceController extends Controller
             $message = 'Data needed for sales invoice creation retrieved successfully';
 
             return $this->successResponse($data, $message, 200);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
     public function show(string $id ,Request $request)
@@ -90,8 +90,8 @@ class SalesInvoiceController extends Controller
                 'Data retrieved successfully',
                 200
             );
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 200);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
     public function store(StoreSalesInvoiceRequest $request)
@@ -105,7 +105,7 @@ class SalesInvoiceController extends Controller
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
         }
 
@@ -119,7 +119,7 @@ try{
     }
 catch (\Exception $exception)
 {
-return $this->errorResponse($exception->getMessage(),500);
+    Throw $exception;
 }
     }
 }

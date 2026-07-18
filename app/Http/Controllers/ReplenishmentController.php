@@ -45,11 +45,8 @@ class ReplenishmentController extends Controller
                 200
             );
 
-        } catch (\Exception $e) {
-            return $this->errorResponse(
-                $e->getMessage(),
-                500
-            );
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -69,11 +66,8 @@ class ReplenishmentController extends Controller
                 200
             );
 
-        } catch (\Exception $e) {
-            return $this->errorResponse(
-                $e->getMessage(),
-                500
-            );
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 /**
@@ -93,7 +87,7 @@ public function storeWithItems(StoreReplenishmentWithItemsRequest $request)
             201);
     }
     catch(\Exception $exception){
-       return  $this->errorResponse($exception->getMessage(),500);
+        Throw $exception;
     }
 }
 
@@ -140,16 +134,9 @@ public function storeWithItems(StoreReplenishmentWithItemsRequest $request)
               $updated, 'Replenishment updated successfully',
            200);
 
-        } catch (\DomainException $e) {
+        }  catch (\Exception $exception) {
 
-            return $this->errorResponse(
-                $e->getMessage(),
-             422  );
-
-        } catch (\Exception $e) {
-
-            return $this->errorResponse(
-                $e->getMessage(),500);
+            Throw $exception;
         }
     }
 }

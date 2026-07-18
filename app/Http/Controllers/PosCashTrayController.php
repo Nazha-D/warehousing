@@ -40,8 +40,8 @@ class PosCashTrayController extends Controller
             $trays = $this->service->getAll( $user->company_id, $options);
 
             return $this->successResponse($trays, 'Trays are here', 200);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
     public function create($sessionId)
@@ -53,8 +53,8 @@ class PosCashTrayController extends Controller
             //   return CashTray::where('company_id', 1)->where('session_id', 49)->whereNotNull('tray_number')->latest()->first();
             return $this->successResponse($data,'Got Tray Number Successfully',200);
         }
-        catch(\Exception $ex){
-            return $this->errorResponse($ex->getMessage(),500);
+        catch(\Exception $exception){
+            Throw $exception;
         }
     }
 
@@ -70,7 +70,8 @@ class PosCashTrayController extends Controller
             return $this->successResponse($tray, 'Cash tray opened Successfully!', 201);
         }catch (\Exception $exception)
         {
-            return  $this->errorResponse($exception->getMessage(),500);
+
+            Throw $exception;
         }
         }
     /**
@@ -90,7 +91,7 @@ public function close(Request $request, PosCashTray $tray): JsonResponse
     return $this->successResponse([],'Cash Tray closed successfully',200);
     }catch (\Exception $exception)
     {
-        return  $this->errorResponse($exception->getMessage(),500);
+        Throw $exception;
     }
 }
 
@@ -113,7 +114,7 @@ public function close(Request $request, PosCashTray $tray): JsonResponse
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
         }
 
@@ -125,7 +126,8 @@ public function close(Request $request, PosCashTray $tray): JsonResponse
        }
        catch (\Exception $exception)
        {
-           return $this->errorResponse($exception->getMessage(),500);
+           Throw $exception;
+
        }
    }
 }

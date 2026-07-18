@@ -58,7 +58,7 @@ class SuperAdminController extends Controller
         }
         catch(\Exception $exception){
             DB::rollBack();
-            $this->errorResponse($exception->getMessage(),500,[]);
+            Throw $exception;
         }
     }
     public function getUsers(Request $request)

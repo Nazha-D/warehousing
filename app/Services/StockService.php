@@ -11,7 +11,7 @@ use App\Models\Warehouse;
 use App\Models\WarehouseItem;
 use Illuminate\Support\Facades\DB;
 use DomainException;
-use Illuminate\Support\Facades\Log;
+
 
 class StockService
 {
@@ -115,10 +115,10 @@ class StockService
         DB::transaction(function () use ($fromWarehouse, $toWarehouse, $item, $quantity) {
 
             // التحقق من الرصيد
-            $currentBalance = $this->getStockBalance($fromWarehouse, $item);
+            $currentBalance = $this->getStockBalanceWithLock($fromWarehouse, $item);
 
             if ($currentBalance < $quantity) {
-                throw new DomainException('Insufficient stock in source warehouse.',);
+                throw new InsufficientStockException($item->item_name,$quantity,$currentBalance);
             }
             // تأكيد وجود المنتج في مستودع الهدف
             WarehouseItem::firstOrCreate(
@@ -184,9 +184,19 @@ class StockService
      */
     public function getStockBalance(Warehouse $warehouse, Item $item): float
     {
+
         return StockMovement::where('warehouse_id', $warehouse->id)
             ->where('item_id', $item->id)
             ->sum('quantity');
+    }
+    public function getStockBalanceWithLock(Warehouse $warehouse, Item $item): float
+    {
+
+            return StockMovement::where('warehouse_id', $warehouse->id)
+                ->where('item_id', $item->id)
+                ->lockForUpdate()
+                ->sum('quantity');
+
     }
     public static function getItemQtyOnHand(int $itemId): array
     {

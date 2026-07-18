@@ -53,8 +53,8 @@ class QuotationController extends Controller
             $quotations = QuotationService::getAll($user->can('view all companies'), $user->company_id, $options);
 
             return $this->successResponse( QuotationResource::collection($quotations),'Got Data successfully',200);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -72,8 +72,8 @@ class QuotationController extends Controller
                 'Quotation retrieved successfully',
                 Response::HTTP_OK
             );
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_NOT_FOUND);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -112,9 +112,8 @@ class QuotationController extends Controller
     'edit_combo_description' => $user?->can('quotation.edit_combo_description'),
 ];
             return $this->successResponse($data, 'Data retrieved for quotation creation', Response::HTTP_OK);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
-        }
+        } catch (\Exception $exception) {
+            Throw $exception;        }
     }
 
     // ==========================
@@ -137,9 +136,9 @@ class QuotationController extends Controller
                 'Quotation draft created successfully',
                 Response::HTTP_OK
             );
-        } catch (\Exception $e) {
+        } catch (\Exception $exception) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $exception;
         }
     }
 
@@ -156,9 +155,8 @@ class QuotationController extends Controller
             $data = QuotationService::getDataForEdit($user, $quotation);
 
             return $this->successResponse($data, 'Data retrieved for quotation edit', Response::HTTP_OK);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_NOT_FOUND);
-        }
+        } catch (\Exception $exception) {
+            Throw $exception;        }
     }
 
     // ==========================
@@ -185,9 +183,9 @@ class QuotationController extends Controller
                 'Quotation updated successfully',
                 Response::HTTP_OK
             );
-        } catch (\Exception $e) {
+        } catch (\Exception $exception) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $exception;
         }
     }
 
@@ -203,8 +201,8 @@ class QuotationController extends Controller
             $this->service->deleteQuotation($quotation);
 
             return $this->successResponse(null, 'Quotation deleted successfully', Response::HTTP_OK);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -225,8 +223,8 @@ class QuotationController extends Controller
             ]);
 
             return QuotationResource::collection($quotations);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -240,7 +238,7 @@ class QuotationController extends Controller
         }
         catch(\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
     }
     public function sendMail(Request $request,Quotation $quotation)
@@ -253,7 +251,7 @@ class QuotationController extends Controller
         }
         catch(\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
     }
 }

@@ -85,9 +85,9 @@ class TaxationGroupController extends Controller
             $message = 'Taxation Group created successfully';
 
             return $this->successResponse($group, $message, 201);
-        } catch (\Exception $e) {
+        } catch (\Exception $exception) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $exception;
         }
     }
 
@@ -127,9 +127,9 @@ class TaxationGroupController extends Controller
             $message = 'Taxation Group updated successfully';
 
             return $this->successResponse($taxationGroup, $message, 200);
-        } catch (\Exception $e) {
+        } catch (\Exception $exception) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $exception;
         }
     }
 
@@ -149,9 +149,9 @@ class TaxationGroupController extends Controller
             $message = 'Taxation Group deleted successfully';
 
             return $this->successResponse(null, $message, 200);
-        } catch (\Exception $e) {
+        } catch (\Exception $exception) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), 500);
+            Throw $exception;
         }
     }
     public function addRate(Request $request)
@@ -184,14 +184,11 @@ class TaxationGroupController extends Controller
             return  $this->successResponse($taxRate,$message,200);
         }
 
-        catch (AuthorizationException $exception) {
-            return $this->errorResponse('Unauthorized',401,[]);
-        }
+
         catch (\Exception $exception)
         {
             DB::rollBack();
-            return $this->errorResponse($exception->getMessage(),500,[]);
-
+            Throw $exception;
         }
 
     }
@@ -225,14 +222,11 @@ class TaxationGroupController extends Controller
             return  $this->successResponse($taxRate,$message,200);
         }
 
-        catch (AuthorizationException $exception) {
-            return $this->errorResponse('Unauthorized',401,[]);
-        }
+
         catch (\Exception $exception)
         {
             DB::rollBack();
-            return $this->errorResponse($exception->getMessage(),500,[]);
-
+            Throw $exception;
         }
 
     }

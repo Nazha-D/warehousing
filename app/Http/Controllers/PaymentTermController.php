@@ -26,7 +26,7 @@ class PaymentTermController extends Controller
 
             return $this->successResponse($paymentTerms, 'Payment terms fetched successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+           Throw $e;
         }
     }
 
@@ -61,7 +61,7 @@ class PaymentTermController extends Controller
             return $this->successResponse($paymentTerm, 'Payment term created successfully', Response::HTTP_CREATED);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 
@@ -95,7 +95,7 @@ class PaymentTermController extends Controller
             return $this->successResponse($paymentTerm, 'Payment term updated successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 
@@ -113,7 +113,7 @@ class PaymentTermController extends Controller
             return $this->successResponse([], 'Payment term deleted successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $e;
         }
     }
 }

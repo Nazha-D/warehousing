@@ -13,12 +13,14 @@ use App\Models\ItemGroup;
 use App\Models\ItemType;
 use App\Models\Package;
 use App\Models\Role;
+use App\Models\StockMovement;
 use App\Models\Subref;
 use App\Models\SupplierCode;
 use App\Models\TaxationGroup;
 use App\Services\CategoryService;
 use App\Services\ItemService;
 use App\Traits\ApiResponseTrait;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
@@ -32,8 +34,11 @@ class ItemController extends Controller
      * عرض جميع المنتجات مع فلترة، pagination، خيارات warehouse
      */
     public function index(Request $request)
+
     {
+
         try {
+
             $this->authorize('viewAny', Item::class);
             $user = auth()->user();
 
@@ -50,9 +55,10 @@ class ItemController extends Controller
             ];
 
             $items = ItemService::getAll($user->can('get all companies'), $user->company_id, $options);
-           // dd(get_class($items));
+
             $message='Items retrieved successfully';
-           // return ItemResource::collection($items);
+
+
             return $this->successResponse( ItemResource::collection($items),$message,200);
         } catch (\Exception $e) {
             Throw $e;

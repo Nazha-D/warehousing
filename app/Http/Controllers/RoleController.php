@@ -37,8 +37,8 @@ class RoleController extends Controller
             $roles = RoleService::getAll( $user->company_id, $options);
 
             return $this->successResponse($roles, 'Roles are here', 200);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
     public function show(Request $request, Role $role)
@@ -55,8 +55,8 @@ class RoleController extends Controller
             }]);
 
             return $this->successResponse($role, 'Role fetched successfully');
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
     public function store(StoreRoleRequest $request)
@@ -67,8 +67,8 @@ class RoleController extends Controller
 
             $role = $this->service->create($request->validated());
             return $this->successResponse($role, 'Role created successfully', 201);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -79,8 +79,8 @@ class RoleController extends Controller
             $role = $this->service->update($role, $request->validated());
 
             return $this->successResponse($role, 'Role updated successfully');
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -91,8 +91,8 @@ class RoleController extends Controller
             $this->service->delete($role);
 
             return $this->successResponse([], 'Role deleted successfully');
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -112,8 +112,8 @@ class RoleController extends Controller
           $permissions = PermissionService::getAll(  $options);
 
             return $this->successResponse($permissions, 'permissions are here', 200);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 

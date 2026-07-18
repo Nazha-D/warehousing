@@ -35,7 +35,7 @@ public function index(Request $request)
     }
     catch (\Exception $exception)
     {
-        return $this->errorResponse($exception->getMessage(),500);
+        Throw $exception;
     }
     }
     public function show(PosTerminal $posTerminal)
@@ -47,7 +47,7 @@ public function index(Request $request)
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
     }
     public function create()
@@ -61,7 +61,7 @@ public function index(Request $request)
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
     }
 
@@ -78,7 +78,7 @@ public function store(StorePosTerminalRequest $request)
     }
     catch (\Exception $exception)
     {
-        return $this->errorResponse($exception->getMessage(),500);
+        Throw $exception;
     }
 
 }
@@ -96,7 +96,7 @@ public function update(UpdatePosTerminalRequest $request, PosTerminal $posTermin
     }
     catch (\Exception $exception)
     {
-        return $this->errorResponse($exception->getMessage(),500);
+        Throw $exception;
     }
 }
 
@@ -114,7 +114,7 @@ public function destroy(PosTerminal $posTerminal)
     }
     catch (\Exception $exception)
     {
-        return $this->errorResponse($exception->getMessage(),500);
+        Throw $exception;
     }
 }
 }

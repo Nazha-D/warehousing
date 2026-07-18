@@ -37,8 +37,8 @@ class PosInvoiceController extends Controller
             $orders = $this->service->getAll( $user->company_id, $options);
 
             return $this->successResponse( PosInvoiceResource::collection($orders), 'Orders are here', 200);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
     public function show(Request $request,PosInvoice $posInvoice)
@@ -52,8 +52,8 @@ class PosInvoiceController extends Controller
                ,'lines','lines.item','lines.discount','payments.currency',
                'payments.cashingMethod','car','finishedByUser']);
             return $this->successResponse( new PosInvoiceResource($posInvoice), 'Data is here', 200);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -66,7 +66,7 @@ class PosInvoiceController extends Controller
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
     }
     public function addPayment(AddPosPaymentRequest $request)
@@ -83,7 +83,7 @@ class PosInvoiceController extends Controller
         }
         catch (\Exception $exception)
         {
-            return  $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
     }
 

@@ -10,6 +10,7 @@ use App\Models\Transfer;
 use Illuminate\Http\JsonResponse;
 use \App\Traits\ApiResponseTrait;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class TransferController extends Controller
 {
@@ -23,7 +24,7 @@ class TransferController extends Controller
     }
     public function index(Request $request)
     {
-        try {
+
             $this->authorize('viewAny', Transfer::class);
 
             $user = auth()->user();
@@ -46,19 +47,14 @@ class TransferController extends Controller
                 200
             );
 
-        } catch (\Exception $e) {
-            return $this->errorResponse(
-                $e->getMessage(),
-                500
-            );
-        }
+
     }
     /**
      * Show single transfer
      */
     public function create()
     {
-        try {
+
             $this->authorize('create', Transfer::class);
             $user = auth()->user();
             $data['transfer_number'] = TransferService::generateNumber();
@@ -67,11 +63,7 @@ class TransferController extends Controller
             return $this->successResponse($data,
                 $message,
                 200);
-        }
-        catch (\Exception $exception)
-        {
-            return $this->errorResponse($exception->getMessage(),500);
-        }
+
         }
 
 
@@ -81,7 +73,7 @@ class TransferController extends Controller
      */
     public function show(Transfer $transfer): JsonResponse
     {
-        try {
+
             $this->authorize('view', $transfer);
 
             $transfer->load([
@@ -89,14 +81,12 @@ class TransferController extends Controller
                 'items.transferredPackage:id,name',
                 'items.receivedPackage:id,name','sendingUser','receivingUser'
             ]);
+
             return $this->successResponse(
                 $transfer,
                 'Transfer details retrieved successfully'
             );
-        }
-        catch(\Exception $exception){
-            return $this->errorResponse($exception->getMessage(),500);
-        }
+
     }
 
 
@@ -105,7 +95,7 @@ class TransferController extends Controller
      */
     public function store(StoreTransferRequest $request): JsonResponse
     {
-        try {
+
             $this->authorize('create', Transfer::class);
 
             $transfer = $this->service->createAndSend($request->validated());
@@ -114,11 +104,7 @@ class TransferController extends Controller
                 $transfer->load('items'),
                 'Transfer created and sent successfully'
             );
-        }
-        catch (\Exception $exception)
-        {
-            Throw $exception;
-        }
+
     }
 
     /**
@@ -126,7 +112,7 @@ class TransferController extends Controller
      */
     public function receive(ReceiveTransferRequest $request, Transfer $transfer): JsonResponse
     {
-        try{
+
 
         $this->authorize('update',$transfer);
         $transfer = $this->service->receive($transfer, $request->validated());
@@ -135,11 +121,7 @@ class TransferController extends Controller
             $transfer,
             'Transfer received successfully'
         );
-        }
-        catch (\Exception $exception)
-        {
-            return $this->errorResponse($exception->getMessage(),500);
-        }
+
     }
     public function getItemsForTransfer(Request $request)
     {

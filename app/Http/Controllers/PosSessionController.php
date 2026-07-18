@@ -34,9 +34,9 @@ public function index(Request $request)
         $message = 'Sessions fetched successfully';
 
         return $this->successResponse($sessions, $message, 200);
-    } catch (\Exception $e) {
+    } catch (\Exception $exception) {
 
-        return $this->errorResponse($e->getMessage(), 500);
+        Throw $exception;
     }
 
 }
@@ -55,7 +55,7 @@ try {
 }
 catch(\Exception $exception)
 {
-    return $this->errorResponse($exception->getMessage(),500);
+    Throw $exception;
 
 }
 }
@@ -68,8 +68,7 @@ public function show(PosSession $posSession)
     }
     catch(\Exception $exception)
     {
-        return $this->errorResponse($exception->getMessage(),500);
-
+        Throw $exception;
     }
     }
 
@@ -84,7 +83,7 @@ public function update(UpdatePosSessionRequest $request, PosSession $posSession)
     }
     catch(\Exception $exception)
     {
-        return $this->errorResponse($exception->getMessage(),500);
+        Throw $exception;
 
     }
 }
@@ -101,7 +100,7 @@ public function destroy(PosSession $posSession)
     }
     catch(\Exception $exception)
     {
-        return $this->errorResponse($exception->getMessage(),500);
+        Throw $exception;
 
     }
 }
@@ -121,8 +120,7 @@ public function close(PosSession $posSession)
     }
     catch(\Exception $exception)
     {
-        return $this->errorResponse($exception->getMessage(),500);
-
+        Throw $exception;
     }
 }
     public function getOpenSession( $posTerminal)
@@ -139,8 +137,7 @@ public function close(PosSession $posSession)
         }
         catch(\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
-
+            Throw $exception;
         }
     }
 }

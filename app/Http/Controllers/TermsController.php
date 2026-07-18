@@ -23,10 +23,10 @@ class TermsController extends Controller
 
             return $this->successResponse($termsAndConditions,'terms and conditions fetched successfully',Response::HTTP_OK);
         }
-        catch (\Exception $e)
+        catch (\Exception $exception)
         {
 
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $exception;
         }
     }
     public  function store(Request $request)
@@ -54,10 +54,10 @@ class TermsController extends Controller
             DB::commit();
             return $this->successResponse($termsAndConditions,'terms and conditions added successfully',Response::HTTP_OK);
         }
-        catch (\Exception $e)
+        catch (\Exception $exception)
         {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $exception;
         }
     }
 
@@ -83,10 +83,10 @@ class TermsController extends Controller
             DB::commit();
             return $this->successResponse($termsAndConditions,'terms and conditions updated successfully',Response::HTTP_OK);
         }
-        catch (\Exception $e)
+        catch (\Exception $exception)
         {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $exception;
         }
     }
 
@@ -108,10 +108,10 @@ class TermsController extends Controller
             DB::commit();
             return $this->successResponse([],'terms and conditions deleted successfully',Response::HTTP_OK);
         }
-        catch (\Exception $e)
+        catch (\Exception $exception)
         {
             DB::rollBack();
-            return $this->errorResponse($e->getMessage(),Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $exception;
         }
 
     }

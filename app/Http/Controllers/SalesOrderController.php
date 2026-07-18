@@ -45,9 +45,8 @@ class SalesOrderController extends Controller
             $salesOrders = $this->service->getAll( $user->company_id, $options);
             $message = 'Sales Orders are fetched successfully';
             return $this->successResponse( SalesOrderResource::collection($salesOrders), $message, 200);
-        } catch (\Exception $e) {
-
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
 
     }
@@ -88,8 +87,8 @@ class SalesOrderController extends Controller
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
-        }
+            Throw $exception;
+             }
 
     }
 
@@ -103,8 +102,8 @@ class SalesOrderController extends Controller
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
-        }
+
+            Throw $exception;        }
 
         }
 
@@ -118,7 +117,7 @@ try {
 }
 catch(\Exception $exception)
 {
-    return $this->errorResponse($exception->getMessage(),500);
+    Throw $exception;
 }
     }
 
@@ -130,7 +129,7 @@ catch(\Exception $exception)
         }
         catch (\Exception $exception)
         {
-            return $this->errorResponse($exception->getMessage(),500);
+            Throw $exception;
         }
     }
 

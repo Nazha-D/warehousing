@@ -41,8 +41,8 @@ class UserController extends Controller
             $message = 'Users fetched successfully';
 
             return $this->successResponse(UserResource::collection($users),$message,200);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -66,8 +66,8 @@ class UserController extends Controller
                  ])
              );
             return $this->successResponse($user, $message, Response::HTTP_OK);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -85,8 +85,8 @@ class UserController extends Controller
             $message = 'Data needed for user creation retrieved successfully';
 
             return $this->successResponse($data, $message, Response::HTTP_OK);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -121,10 +121,9 @@ class UserController extends Controller
             DB::commit();
 
             return $this->successResponse($user, $message, 201);
-        } catch (\Exception $e) {
+        } catch (\Exception $exception) {
             DB::rollBack();
-
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $exception;
         }
     }
 
@@ -148,8 +147,8 @@ class UserController extends Controller
             $message = 'Data needed for user edit retrieved successfully';
 
             return $this->successResponse($data, $message, Response::HTTP_OK);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -187,10 +186,9 @@ class UserController extends Controller
             DB::commit();
 
             return $this->successResponse(new UserResource($user), $message, Response::HTTP_OK);
-        } catch (\Exception $e) {
+        } catch (\Exception $exception) {
             DB::rollBack();
-
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            Throw $exception;
         }
     }
 
@@ -209,8 +207,8 @@ class UserController extends Controller
             $message = 'User deleted successfully.';
 
             return $this->successResponse(null, $message, Response::HTTP_OK);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 

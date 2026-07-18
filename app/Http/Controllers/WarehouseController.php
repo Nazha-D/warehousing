@@ -72,14 +72,9 @@ class WarehouseController extends Controller
             DB::commit();
 
             return $this->successResponse($warehouse, 'Warehouse created successfully');
-        } catch (\Throwable $e) {
+        } catch (\Throwable $exception) {
             DB::rollBack();
-
-            return $this->errorResponse(
-                $e->getMessage(),
-                500
-
-            );
+            Throw $exception;
         }
     }
 
@@ -111,14 +106,10 @@ class WarehouseController extends Controller
             DB::commit();
 
             return $this->successResponse($warehouse, 'Warehouse updated successfully');
-        } catch (\Throwable $e) {
+        } catch (\Throwable $exception) {
             DB::rollBack();
 
-            return $this->errorResponse(
-                $e->getMessage(),
-                500
-
-            );
+            Throw $exception;
         }
     }
 
@@ -145,14 +136,10 @@ class WarehouseController extends Controller
             DB::commit();
 
             return $this->successResponse(null, 'Warehouse deleted successfully');
-        } catch (\Throwable $e) {
+        } catch (\Throwable $exception) {
             DB::rollBack();
 
-            return $this->errorResponse(
-                $e->getMessage(),
-                500
-
-            );
+            Throw $exception;
         }
     }
 }

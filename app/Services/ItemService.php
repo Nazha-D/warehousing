@@ -12,6 +12,7 @@ use App\Models\Item;
 //use App\Models\Warehouse;
 use App\Models\StockMovement;
 use App\Models\SupplierCode;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Image\Image;
@@ -32,7 +33,16 @@ class ItemService
         $search = $options['search'] ?? null;
         $searchByCat = $options['searchByCat'] ?? null;
 
-        $items = Item::query();
+        $items = Item::query()->with([
+            'category:id,category_name',
+            'itemType:id,name',
+            'currency:id,code,name,symbol',
+            'priceCurrency:id,code,name,symbol',
+            'posCurrency:id,code,name,symbol',
+            'defaultTransactionPackage:id,name',
+            'subref:id,name',
+            'itemImages:id,item_id,path',
+        ]);
 
         // Restrict by warehouse
 //        if (!empty($options['warehouseId'])) {

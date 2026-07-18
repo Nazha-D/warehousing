@@ -42,8 +42,8 @@ class PriceListController extends Controller
             $priceLists = PricelistService::getAll($user->company_id, $options);
 
             return $this->successResponse($priceLists,'Got price lists successfully',200);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -59,8 +59,8 @@ class PriceListController extends Controller
             $message = 'Data needed for price list creation retrieved successfully';
 
             return $this->successResponse($data, $message, 200);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(),  500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 
@@ -75,8 +75,8 @@ class PriceListController extends Controller
             $message = 'Data retrieved successfully';
 
             return $this->successResponse($priceList, $message, 200);
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(),  500);
+        } catch (\Exception $exception) {
+            Throw $exception;
         }
     }
 public function store(StorePriceListRequest $request)

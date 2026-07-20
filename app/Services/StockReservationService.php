@@ -81,7 +81,14 @@ class StockReservationService
             ->where('status', StockReservation::STATUS_ACTIVE)
             ->sum('reserved_quantity');
     }
-
+    public function getReservedQtyWithLock(int $itemId, int $warehouseId): float
+    {
+        return (float) StockReservation::where('item_id', $itemId)
+            ->where('warehouse_id', $warehouseId)
+            ->where('status', StockReservation::STATUS_ACTIVE)
+            ->lockForUpdate()
+            ->sum('reserved_quantity');
+    }
     /**
      * Check if enough available quantity for an OUT movement
      */

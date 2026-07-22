@@ -24,27 +24,25 @@ class ItemImageController extends Controller
             'images'   => 'required|array|min:1',
             'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120', // 5MB max
         ]);
+        $baseUrl = config('app.url') . '/storage/';
 
-        DB::beginTransaction();
 
-        try {
-            $uploadedImages = ItemImageService::storeMany($item, $request->file('images'));
-            $baseUrl = 'https://backoffice.vita-erp.com/vita_erp_backend_test/storage/app/public/';
-            $uploadedImagesWithUrl = collect($uploadedImages)->map(function ($image) use ($baseUrl) {
-                return [
-                    'id' => $image->id,
-                    'path' => $baseUrl . $image->path,
 
-                ];
+
+
+            $uploadedImagesWithUrl = DB::transaction(function () use ($item, $request, $baseUrl) {
+                $uploadedImages = ItemImageService::storeMany($item, $request->file('images'));
+
+                return collect($uploadedImages)->map(function ($image) use ($baseUrl) {
+                    return [
+                        'id'   => $image->id,
+                        'path' => $baseUrl . $image->path,
+                    ];
+                });
             });
 
-            DB::commit();
+                return $this->successResponse($uploadedImagesWithUrl, 'Images uploaded successfully', 201);
 
-            return $this->successResponse($uploadedImagesWithUrl, 'Images uploaded successfully', 201);
-        } catch (\Throwable $e) {
-            DB::rollBack();
-            return $this->errorResponse($e->getMessage(), 500);
-        }
     }
 
     /**
@@ -52,17 +50,9 @@ class ItemImageController extends Controller
      */
     public function destroy(ItemImage $image)
     {
-        DB::beginTransaction();
-
-        try {
-            ItemImageService::delete($image);
-
-            DB::commit();
-
-            return $this->successResponse(null, 'Image deleted successfully');
-        } catch (\Throwable $e) {
-            DB::rollBack();
-            return $this->errorResponse($e->getMessage(), 500);
-        }
+        DB::transaction(function () use ($image) {
+                ItemImageService::delete($image);
+        });
+        return $this->successResponse(null, 'Image deleted successfully');
     }
 }

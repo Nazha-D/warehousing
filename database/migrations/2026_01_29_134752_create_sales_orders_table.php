@@ -58,7 +58,7 @@ return new class extends Migration {
             // Totals
             $table->decimal('total_before_vat', 15, 4)->default(0);
             $table->decimal('total', 15, 4)->default(0);
-            $table->decimal('total', 15, 4)->default(0);
+           
             $table->decimal('commission_rate', 15, 4)->default(0);
             $table->decimal('commission_total', 15, 4)->default(0);
 

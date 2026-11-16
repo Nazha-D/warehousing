@@ -63,15 +63,7 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Company::class);
     }
-    public function roles():\Illuminate\Database\Eloquent\Relations\BelongsToMany
-    {
-        return $this->belongsToMany(
-            Role::class,
-            'model_has_roles',
-            'model_id',
-            'role_id'
-        );
-    }
+    
   public  function userSalespersonConfiguration()
   {
       return $this->hasOne(UserSalespersonConfiguration::class);

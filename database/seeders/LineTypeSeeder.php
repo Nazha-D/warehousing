@@ -2,9 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\LineType;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+
 
 class LineTypeSeeder extends Seeder
 {
@@ -13,37 +14,41 @@ class LineTypeSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('line_types')->insert([
+        LineType::updateOrCreate([
+                'id' => 1
+              ],
             [
-                'id' => 1,
-                'name' => 'title',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+                  'name' => 'title',
+              
+            ]);
+             LineType::updateOrCreate([
+                'id' => 2],
             [
-                'id' => 2,
+                
                 'name' => 'item',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+              
+            ]);
+             LineType::updateOrCreate(  [
+                'id' => 3
+                ],
             [
-                'id' => 3,
                 'name' => 'combo',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+              
+            ]);
+             LineType::updateOrCreate( [
+                'id' => 4],
             [
-                'id' => 4,
+                
                 'name' => 'image',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+              
+            ]);
+             LineType::updateOrCreate([
+                'id' => 5
+               ],
             [
-                'id' => 5,
-                'name' => 'note',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-        ]);
+                 'name' => 'note',
+               
+            ]);
+       
     }
 }

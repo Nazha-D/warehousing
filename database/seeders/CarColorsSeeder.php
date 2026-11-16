@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\CarColor;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class CarColorsSeeder extends Seeder
@@ -32,12 +32,9 @@ class CarColorsSeeder extends Seeder
         ];
 
         foreach ($colors as $color) {
-            DB::table('car_colors')->insert([
-                'name' => $color,
-                'user_id'=>null,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ]);
+            CarColor::firstOrCreate(['name' => $color,
+                'user_id'=>null]);
+          
         }
     }
 }

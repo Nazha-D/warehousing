@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\ItemType;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -12,25 +13,27 @@ class ItemTypeSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('item_types')->insert([
+        ItemType::updateOrCreate( [
+                'id' => 1],
             [
-                'id' => 1,
+                
                 'name' => 'Regular',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+               
+            ]);
+              ItemType::updateOrCreate(  [
+                'id' => 2],
             [
-                'id' => 2,
+                
                 'name' => 'Services',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+             
+            ]);
+              ItemType::updateOrCreate(  [
+                'id' => 3],
             [
-                'id' => 3,
+                
                 'name' => 'With SubRef',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-        ]);
+             
+            ]);
+       
     }
 }

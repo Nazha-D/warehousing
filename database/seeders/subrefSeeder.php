@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Subref;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -12,31 +13,35 @@ class SubrefSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('subrefs')->insert([
+        Subref::updateOrCreate( [
+                'id' => 1],
             [
-                'id' => 1,
-                'name' => 'Serial Number',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+              
+                'name' => 'Serial Number'
+            ]);
+            
+        Subref::updateOrCreate( [
+                'id' => 2],
             [
-                'id' => 2,
-                'name' => 'Expiry Date',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+               
+                'name' => 'Expiry Date'
+            ]);
+            
+        Subref::updateOrCreate( [
+                'id' => 3],
             [
-                'id' => 3,
-                'name' => 'Color',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+               
+                'name' => 'Color'
+            ]);
+            
+        Subref::updateOrCreate( [
+                'id' => 4],
             [
-                'id' => 4,
-                'name' => 'Size',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-        ]);
+                
+                'name' => 'Size'
+            ]);
+
+      
+    
     }
 }

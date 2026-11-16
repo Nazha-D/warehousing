@@ -15,19 +15,19 @@ public function run()
              'name' => 'Default Company',
               'email' => 'company@example.com',
                    ]);
-             SpatieRole::firstOrCreate([
+             $systemAdminRole=SpatieRole::firstOrCreate([
                  'name'=>'system-admin',
 
                  'guard_name'=>'web'
              ]);
                $admin = User::firstOrCreate([
-                      'email' => 'system-admin@email.com',
-                 'name' => 'System Admin',
+                      'email' => 'system-admin@email.com'],
+                 ['name' => 'System Admin',
                  'password' => bcrypt('password123'),
                  //'company_id' => $company->id,
                  'is_active' => true,
                    ]);
             app(\Spatie\Permission\PermissionRegistrar::class)->setPermissionsTeamId($company->id);
-               $admin->assignRole('system-admin');
+               $admin->assignRole($systemAdminRole);
 }
 }

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Package;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -12,37 +13,42 @@ class PackageSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('packages')->insert([
+        Package::updateOrCreate( [
+                'id' => 1]
+    ,
             [
-                'id' => 1,
-                'name' => 'unit',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+             
+                'name' => 'unit'
+            ]);
+            Package::updateOrCreate([
+                'id' => 2]
+                ,
             [
-                'id' => 2,
-                'name' => 'set',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+                
+                'name' => 'set'
+            ]);
+            Package::updateOrCreate(   [
+                'id' => 3],
             [
-                'id' => 3,
-                'name' => 'superset',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+               
+                'name' => 'superset'
+            ]);
+            Package::updateOrCreate(
+                 [
+                'id' => 4],
             [
-                'id' => 4,
-                'name' => 'palette',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+               
+                'name' => 'palette'
+            ]
+            );
+            Package::updateOrCreate(
+                 [
+                'id' => 5],
             [
-                'id' => 5,
-                'name' => 'container',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-        ]);
+               
+                'name' => 'container'
+            ]
+            );
+      
     }
 }

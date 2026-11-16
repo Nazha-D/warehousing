@@ -2,8 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\CarBrand;
+use App\Models\CarModel;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+
 use Carbon\Carbon;
 
 class CarBrandsAndModelsSeeder extends Seeder
@@ -37,19 +39,14 @@ class CarBrandsAndModelsSeeder extends Seeder
         ];
 
         foreach ($brandsWithModels as $brand => $models) {
-            $brandId = DB::table('car_brands')->insertGetId([
-                'name' => $brand,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ]);
+              $brandId=   CarBrand::firstOrCreate([  'name' => $brand,],['created_at' => $now,
+                'updated_at' => $now,])->id;
+          
 
             foreach ($models as $model) {
-                DB::table('car_models')->insert([
-                    'car_brand_id' => $brandId,
-                    'name' => $model,
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ]);
+                CarModel::firstOrCreate(['car_brand_id' => $brandId,
+                    'name' => $model]);
+              
             }
         }
     }

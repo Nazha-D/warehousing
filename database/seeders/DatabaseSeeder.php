@@ -14,7 +14,6 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(PermissionsSeeder::class);
-       $this->call(InitialSeeder::class);
        $this->call(PackageSeeder::class);
        $this->call(ItemTypeSeeder::class);
         $this->call(SubrefSeeder::class);
@@ -23,6 +22,7 @@ class DatabaseSeeder extends Seeder
         $this->call(CarBrandsAndModelsSeeder::class);
         $this->call(CarColorsSeeder::class);
         $this->call(LineTypeSeeder::class);
+        $this->call(InitialSeeder::class);
 
     }
 }

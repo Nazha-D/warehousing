@@ -24,7 +24,7 @@ return new class extends Migration
 
             $table->string('type')->default('main');
             $table->text('address')->nullable();
-            $table->boolean('blocked')->default(true);
+            $table->boolean('blocked')->default(false);
             $table->boolean('active')->default(true);
 
             $table->timestamps();

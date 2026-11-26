@@ -5,7 +5,7 @@ namespace App\Models;
 use App\Http\Controllers\TermsController;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Laravel\Nova\Fields\Boolean;
+
 
 class Company extends Model
 {

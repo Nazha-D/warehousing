@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Nova\Role;
+use App\Models\Role;
 use App\Services\RoleService;
 use Illuminate\Http\Request;
 use App\Traits\ApiResponseTrait;

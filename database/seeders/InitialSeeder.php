@@ -5,16 +5,15 @@ use App\Models\Role;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\Company;
+use App\Services\CompanySetupService;
 use Spatie\Permission\Models\Role as SpatieRole;
 
 class InitialSeeder extends Seeder
 {
-public function run()
+public function run(CompanySetupService $companySetupService)
          {
-         $company = Company::firstOrCreate([
-             'name' => 'Default Company',
-              'email' => 'company@example.com',
-                   ]);
+        $company = Company::where('name', 'Default Company')->first()
+    ?? $companySetupService->create('Default Company', 'admin@default-company.test', 'password123');
              $systemAdminRole=SpatieRole::firstOrCreate([
                  'name'=>'system-admin',
 

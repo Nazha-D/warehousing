@@ -2,9 +2,8 @@
 
 namespace App\Providers;
 
-use App\Models\Company;
+
 use App\Models\Role;
-use App\Observers\CompanyObserver;
 use App\Observers\RoleObserver;
 use App\Repositories\CurrencyRepository;
 use App\Repositories\CurrencyRepositoryInterface;
@@ -29,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Company::observe(CompanyObserver::class);
+     
         Role::observe(RoleObserver::class);
     }
 }
